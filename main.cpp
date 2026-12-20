@@ -9,25 +9,34 @@ using namespace std;
 
 //F:/msys64/ucrt64/bin/g++.exe -g -std=c++17 -isystem F:/msys64/ucrt64/include/opencv5 main.cpp -o main.exe -LF:/msys64/ucrt64/lib -lopencv_highgui -lopencv_videoio -lopencv_imgcodecs -lopencv_imgproc -lopencv_core
 int main(){
-    string path ="converted_Screenshot_2026-01-07_061105-removebg-preview.png";
+    string path ="F:/text_art/Screenshot 2026-12-18 103429.png";
     Mat rough_img = imread(path);
-    auto Resize = 0.5;
+    
 
     // int image_height = rough_img.rows/Resize;
     // image_height = image_height*0.5;
     // int image_width = rough_img.cols/Resize;
     Mat img ;
+    double height = rough_img.rows;
+    double width = rough_img.cols;
 
-    resize(rough_img,img,Size(),Resize,Resize);
 
-    
-   
-    
-   
+     std::cout<<rough_img.cols;
+    if(rough_img.rows>165)
+    height = 165.0/rough_img.rows;
+    if(rough_img.cols>200)
+    width = 400.0/rough_img.cols;
+
+
+    resize(rough_img,img,Size(),width,height);
+    std::cout<<img.rows;
+    std::cout<<img.cols;
+
+
    
     double brightness = 0;
 
-    string ascii = " %#*+=-:.";
+    string ascii = " .:-=+*#%@";
     
 
     Mat imgGray;
@@ -49,7 +58,7 @@ int main(){
     string output="";
 
     for(int row = 0; row <imgGray.rows;row++){
-        for(int col = 0; col <imgGray.rows;col++){
+        for(int col = 0; col <imgGray.cols;col++){
 
             //it gves the brightness of every pixel ranging form 0 to 255
             uchar pixel = imgGray.at<uchar>(row,col);
@@ -63,6 +72,7 @@ int main(){
     ofstream out(image);
     out << output;
     out.close();
+    
 
     return 0;
 }

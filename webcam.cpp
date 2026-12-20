@@ -28,7 +28,7 @@ int main(){
     cap>>img;
     flip(img,img,1);
     imshow("webcam",img);
-    resize(img,img,Size(350,140));
+    resize(img,img,Size(600,165));
     string output="";
     
     cvtColor(img, img, COLOR_BGR2GRAY);
