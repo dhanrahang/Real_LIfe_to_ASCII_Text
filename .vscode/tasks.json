@@ -1,0 +1,63 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build main",
+      "type": "process",
+      "command": "F:/msys64/ucrt64/bin/g++.exe",
+      "args": [
+        "-g", "-std=c++17", "-isystem", "F:/msys64/ucrt64/include/opencv5",
+        "${workspaceFolder}/main.cpp", "-o", "${workspaceFolder}/main.exe",
+        "-LF:/msys64/ucrt64/lib", "-lopencv_highgui", "-lopencv_videoio",
+        "-lopencv_imgcodecs", "-lopencv_imgproc", "-lopencv_core"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": { "PATH": "F:/msys64/ucrt64/bin;${env:PATH}" }
+      },
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "Build webcam",
+      "type": "process",
+      "command": "F:/msys64/ucrt64/bin/g++.exe",
+      "args": [
+        "-g", "-std=c++17", "-isystem", "F:/msys64/ucrt64/include/opencv5",
+        "${workspaceFolder}/webcam.cpp", "-o", "${workspaceFolder}/webcam.exe",
+        "-LF:/msys64/ucrt64/lib", "-lopencv_highgui", "-lopencv_videoio",
+        "-lopencv_imgcodecs", "-lopencv_imgproc", "-lopencv_core"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": { "PATH": "F:/msys64/ucrt64/bin;${env:PATH}" }
+      },
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "Run main",
+      "type": "process",
+      "command": "${workspaceFolder}/main.exe",
+      "dependsOn": "Build main",
+      "dependsOrder": "sequence",
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": { "PATH": "F:/msys64/ucrt64/bin;${env:PATH}" }
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Run webcam",
+      "type": "process",
+      "command": "${workspaceFolder}/webcam.exe",
+      "dependsOn": "Build webcam",
+      "dependsOrder": "sequence",
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": { "PATH": "F:/msys64/ucrt64/bin;${env:PATH}" }
+      },
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "problemMatcher": []
+    }
+  ]
+}

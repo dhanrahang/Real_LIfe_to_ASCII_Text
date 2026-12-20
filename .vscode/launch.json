@@ -1,0 +1,37 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug main",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/main.exe",
+      "args": [],
+      "stopAtEntry": false,
+      "cwd": "${workspaceFolder}",
+      "environment": [
+        { "name": "PATH", "value": "F:/msys64/ucrt64/bin;${env:PATH}" }
+      ],
+      "externalConsole": false,
+      "MIMode": "gdb",
+      "miDebuggerPath": "F:/msys64/ucrt64/bin/gdb.exe",
+      "preLaunchTask": "Build main"
+    },
+    {
+      "name": "Debug webcam",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/webcam.exe",
+      "args": [],
+      "stopAtEntry": false,
+      "cwd": "${workspaceFolder}",
+      "environment": [
+        { "name": "PATH", "value": "F:/msys64/ucrt64/bin;${env:PATH}" }
+      ],
+      "externalConsole": true,
+      "MIMode": "gdb",
+      "miDebuggerPath": "F:/msys64/ucrt64/bin/gdb.exe",
+      "preLaunchTask": "Build webcam"
+    }
+  ]
+}
