@@ -9,7 +9,7 @@ using namespace std;
 
 //F:/msys64/ucrt64/bin/g++.exe -g -std=c++17 -isystem F:/msys64/ucrt64/include/opencv5 main.cpp -o main.exe -LF:/msys64/ucrt64/lib -lopencv_highgui -lopencv_videoio -lopencv_imgcodecs -lopencv_imgproc -lopencv_core
 int main(){
-    string path ="F:/text_art/Screenshot 2026-12-18 103429.png";
+    string path ="F:/text_art/mushashi.png";
     Mat rough_img = imread(path);
     
 
